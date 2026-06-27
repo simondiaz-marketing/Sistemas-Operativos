@@ -53,6 +53,28 @@
             box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
             z-index: 1000;
             padding: 0.8rem 0;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        nav.nav-hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-logo {
+            height: 75px; 
+            max-width: 250px; 
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .nav-title {
+            font-size: 1.4rem; 
+            font-weight: 800; 
+            background: linear-gradient(to right, var(--accent-secondary), #0033aa); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
         }
 
         .nav-container {
@@ -393,19 +415,52 @@
             background: var(--accent-primary);
             color: #000;
         }
+
+        /* --- MEDIA QUERIES PARA CELULARES --- */
+        @media (max-width: 768px) {
+            header.hero {
+                padding: 100px 0 50px !important;
+            }
+            .portada-formal {
+                padding: 1.5rem !important;
+                font-size: 1rem !important;
+                line-height: 1.6 !important;
+            }
+            .portada-formal h1 {
+                font-size: 1.3rem !important;
+                margin-bottom: 1rem !important;
+            }
+            .nav-logo {
+                height: 40px;
+                max-width: 140px;
+            }
+            .nav-title {
+                font-size: 1.1rem;
+                letter-spacing: 0px;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .quiz-container {
+                padding: 1.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <!-- Navbar Minimalista -->
-    <nav>
+    <nav id="navbar">
         <div class="container nav-container">
             <!-- Por favor, asegúrate de que el nombre del archivo de la imagen sea 'logo.png' o cambia el src aquí -->
-            <img src="logo.png" alt="Logo Institución" style="height: 75px; max-width: 250px; object-fit: contain;">
-            <div
-                style="font-size: 1.4rem; font-weight: 800; background: linear-gradient(to right, var(--accent-secondary), #0033aa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px;">
-                Sistemas Operativos</div>
+            <img src="logo.png" alt="Logo Institución" class="nav-logo">
+            <div class="nav-title">Sistemas Operativos</div>
         </div>
     </nav>
 
@@ -657,6 +712,22 @@
     <!-- Script simple para las micro-animaciones y lógica del cuestionario -->
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            // Lógica para ocultar/mostrar navbar al scrollear
+            let lastScrollTop = 0;
+            const navbar = document.getElementById("navbar");
+
+            window.addEventListener("scroll", function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > lastScrollTop && scrollTop > 80) {
+                    // Scroll hacia abajo - ocultar
+                    navbar.classList.add("nav-hidden");
+                } else {
+                    // Scroll hacia arriba - mostrar
+                    navbar.classList.remove("nav-hidden");
+                }
+                lastScrollTop = scrollTop;
+            });
+
             const elements = document.querySelectorAll('.fade-in');
 
             const observer = new IntersectionObserver((entries) => {
